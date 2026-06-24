@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nombre de la Tienda — Tienda Local</title>
+<meta name="description" content="Encuentra todo lo que necesitas. Productos de calidad, precios justos. Pedidos por WhatsApp con entrega a domicilio."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brand:#059669;--brand-dark:#047857;--dark:#111827;--light:#f9fafb;--gray:#6b7280;--radius:16px}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:var(--light)}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,24,39,.95);backdrop-filter:blur(10px);padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800;color:#fff}.logo span{color:var(--brand)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:#ccc;font-size:13px;font-weight:600;transition:color .2s}.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--brand);color:#fff!important;padding:10px 20px;border-radius:50px;font-size:13px}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none}}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,#1f2937 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:var(--brand);opacity:.06;bottom:-200px;right:-150px}
+.hero h1{font-size:clamp(36px,7vw,64px);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:18px;color:#9ca3af;max-width:500px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;border:none;cursor:pointer;display:inline-block;transition:all .2s}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.2)}.btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+
+.section{padding:80px 24px;max-width:1100px;margin:0 auto}
+.section-tag{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:40px}
+
+/* CATEGORÍAS */
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.cat-card{background:#fff;border-radius:var(--radius);padding:32px 20px;text-align:center;border:1px solid #e5e7eb;transition:all .3s;cursor:pointer}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.06);border-color:var(--brand)}
+.cat-icon{font-size:40px;margin-bottom:12px}
+.cat-card h3{font-size:15px;font-weight:700}
+.cat-card p{font-size:12px;color:var(--gray);margin-top:4px}
+
+/* PRODUCTOS DESTACADOS */
+.products{background:#fff;padding:80px 24px}
+.products-inner{max-width:1100px;margin:0 auto}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.prod-card{background:var(--light);border-radius:var(--radius);overflow:hidden;border:1px solid #e5e7eb;transition:all .3s}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.prod-img{height:180px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:48px}
+.prod-body{padding:20px}
+.prod-body h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.prod-body p{font-size:13px;color:var(--gray)}
+.prod-price{font-size:22px;font-weight:800;color:var(--brand);margin-top:8px}
+.prod-btn{display:block;text-align:center;padding:10px;background:var(--brand);color:#fff;border-radius:0 0 var(--radius) var(--radius);font-size:13px;font-weight:700;margin-top:12px;transition:background .2s}
+.prod-btn:hover{background:var(--brand-dark)}
+
+/* BENEFICIOS */
+.benefits{padding:80px 24px;background:var(--dark);color:#fff}
+.benefits-inner{max-width:1100px;margin:0 auto}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.ben-item{text-align:center;padding:24px}
+.ben-icon{font-size:36px;margin-bottom:12px}
+.ben-item h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.ben-item p{font-size:13px;color:#9ca3af;line-height:1.6}
+
+.location{padding:80px 24px;background:#fff}
+.location-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.map-placeholder{aspect-ratio:16/10;border-radius:var(--radius);background:#e5e7eb;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px}
+@media(max-width:768px){.location-inner{grid-template-columns:1fr}}
+
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:99;background:#25d366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}.wa-float svg{width:32px;height:32px;fill:#fff}
+footer{background:var(--dark);color:#6b7280;text-align:center;padding:32px 24px;font-size:12px}footer a{color:var(--brand)}
+.reveal{opacity:0;transform:translateY(30px);transition:all .6s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🛍</span> Nombre de la Tienda</div>
+  <div class="nav-links">
+    <a href="#categorias">Categorías</a>
+    <a href="#productos">Productos</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto" class="nav-cta">Pedir ahora</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Todo lo que <span>necesitas</span> en un solo lugar</h1>
+    <p>Productos de calidad a precios justos. Compra en tienda o pide por WhatsApp con entrega a domicilio.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20hacer%20un%20pedido" class="btn btn-primary">Pedir por WhatsApp</a>
+      <a href="#productos" class="btn btn-outline">Ver productos</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categorias">
+  <div class="section-tag">Categorías</div>
+  <h2 class="section-title">¿Qué buscas hoy?</h2>
+  <div class="cats-grid">
+    <div class="cat-card reveal"><div class="cat-icon">👕</div><h3>Ropa</h3><p>Dama y caballero</p></div>
+    <div class="cat-card reveal"><div class="cat-icon">👟</div><h3>Calzado</h3><p>Todas las tallas</p></div>
+    <div class="cat-card reveal"><div class="cat-icon">📱</div><h3>Accesorios</h3><p>Bolsas, fundas, joyería</p></div>
+    <div class="cat-card reveal"><div class="cat-icon">🏠</div><h3>Hogar</h3><p>Decoración y cocina</p></div>
+    <div class="cat-card reveal"><div class="cat-icon">🎁</div><h3>Regalos</h3><p>Para toda ocasión</p></div>
+    <div class="cat-card reveal"><div class="cat-icon">⭐</div><h3>Ofertas</h3><p>Lo mejor del mes</p></div>
+  </div>
+</section>
+
+<section class="products" id="productos">
+  <div class="products-inner">
+    <div class="section-tag">Destacados</div>
+    <h2 class="section-title">Productos populares</h2>
+    <div class="prod-grid">
+      <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 1</h3><p>Descripción breve del producto</p><div class="prod-price">$199</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%201" class="prod-btn">Pedir por WhatsApp</a></div>
+      <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 2</h3><p>Descripción breve del producto</p><div class="prod-price">$349</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%202" class="prod-btn">Pedir por WhatsApp</a></div>
+      <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 3</h3><p>Descripción breve del producto</p><div class="prod-price">$159</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%203" class="prod-btn">Pedir por WhatsApp</a></div>
+      <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 4</h3><p>Descripción breve del producto</p><div class="prod-price">$499</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%204" class="prod-btn">Pedir por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="section-tag" style="text-align:center">¿Por qué elegirnos?</div>
+    <h2 class="section-title" style="text-align:center;color:#fff">Tu tienda de confianza</h2>
+    <div class="ben-grid">
+      <div class="ben-item reveal"><div class="ben-icon">🚚</div><h3>Entrega a domicilio</h3><p>Pedidos por WhatsApp con entrega el mismo día en tu zona.</p></div>
+      <div class="ben-item reveal"><div class="ben-icon">💰</div><h3>Precios justos</h3><p>Sin intermediarios. Directo de fábrica a tus manos.</p></div>
+      <div class="ben-item reveal"><div class="ben-icon">🔄</div><h3>Cambios y devoluciones</h3><p>7 días para cambiar tu producto sin preguntas.</p></div>
+      <div class="ben-item reveal"><div class="ben-icon">💳</div><h3>Múltiples formas de pago</h3><p>Efectivo, transferencia, tarjeta. Lo que te quede mejor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="ubicacion">
+  <div class="location-inner">
+    <div>
+      <div class="section-tag">Visítanos</div>
+      <h2 class="section-title">Ubicación</h2>
+      <p style="color:var(--gray);line-height:1.8;margin-bottom:20px">
+        📍 Calle Ejemplo #456, Col. Centro<br>Ciudad, Estado, CP 01234<br><br>
+        📞 55 1234 5678<br>🕐 Lun-Sáb 9:00-20:00 · Dom 10:00-15:00
+      </p>
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20información" class="btn btn-primary" id="contacto">Contactar</a>
+    </div>
+    <div class="map-placeholder">📍 Mapa de Google aquí</div>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/521234567890" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2a10 10 0 00-8.493 15.262L2 22l4.875-1.476A10 10 0 1012 2z"/></svg>
+</a>
+
+<footer>
+  <p>© 2026 Nombre de la Tienda · Todos los derechos reservados</p>
+  <p style="margin-top:8px">Sitio web por <a href="https://aaron1145563.github.io/trazo-web-landing/" target="_blank">Trazo Web Studio</a></p>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
