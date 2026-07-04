@@ -77,7 +77,7 @@ footer{background:var(--dark);color:#6b7280;text-align:center;padding:32px 24px;
 <body>
 
 <nav>
-  <div class="logo"><span>🛍</span> Nombre de la Tienda</div>
+  <div class="logo"><span>🛍</span> <span data-f="business_name">Nombre de la Tienda</span></div>
   <div class="nav-links">
     <a href="#categorias">Categorías</a>
     <a href="#productos">Productos</a>
@@ -88,10 +88,10 @@ footer{background:var(--dark);color:#6b7280;text-align:center;padding:32px 24px;
 
 <section class="hero">
   <div>
-    <h1>Todo lo que <span>necesitas</span> en un solo lugar</h1>
-    <p>Productos de calidad a precios justos. Compra en tienda o pide por WhatsApp con entrega a domicilio.</p>
+    <h1 data-f-html="hero_title_html">Todo lo que <span>necesitas</span> en un solo lugar</h1>
+    <p data-f="hero_subtitle">Productos de calidad a precios justos. Compra en tienda o pide por WhatsApp con entrega a domicilio.</p>
     <div class="hero-btns">
-      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20hacer%20un%20pedido" class="btn btn-primary">Pedir por WhatsApp</a>
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20hacer%20un%20pedido" class="btn btn-primary wa-link" data-wa-msg="Hola, quiero hacer un pedido">Pedir por WhatsApp</a>
       <a href="#productos" class="btn btn-outline">Ver productos</a>
     </div>
   </div>
@@ -114,7 +114,7 @@ footer{background:var(--dark);color:#6b7280;text-align:center;padding:32px 24px;
   <div class="products-inner">
     <div class="section-tag">Destacados</div>
     <h2 class="section-title">Productos populares</h2>
-    <div class="prod-grid">
+    <div class="prod-grid" id="servicesGrid">
       <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 1</h3><p>Descripción breve del producto</p><div class="prod-price">$199</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%201" class="prod-btn">Pedir por WhatsApp</a></div>
       <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 2</h3><p>Descripción breve del producto</p><div class="prod-price">$349</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%202" class="prod-btn">Pedir por WhatsApp</a></div>
       <div class="prod-card reveal"><div class="prod-img">📦</div><div class="prod-body"><h3>Producto ejemplo 3</h3><p>Descripción breve del producto</p><div class="prod-price">$159</div></div><a href="https://wa.me/521234567890?text=Hola,%20me%20interesa%20el%20producto%203" class="prod-btn">Pedir por WhatsApp</a></div>
@@ -142,27 +142,71 @@ footer{background:var(--dark);color:#6b7280;text-align:center;padding:32px 24px;
       <div class="section-tag">Visítanos</div>
       <h2 class="section-title">Ubicación</h2>
       <p style="color:var(--gray);line-height:1.8;margin-bottom:20px">
-        📍 Calle Ejemplo #456, Col. Centro<br>Ciudad, Estado, CP 01234<br><br>
-        📞 55 1234 5678<br>🕐 Lun-Sáb 9:00-20:00 · Dom 10:00-15:00
+        📍 <span data-f="address">Calle Ejemplo #456, Col. Centro, Ciudad, Estado, CP 01234</span><br><br>
+        📞 <span data-f="phone_display">55 1234 5678</span><br>🕐 <span data-f="hours_text">Lun-Sáb 9:00-20:00 · Dom 10:00-15:00</span>
       </p>
-      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20información" class="btn btn-primary" id="contacto">Contactar</a>
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20información" class="btn btn-primary wa-link" data-wa-msg="Hola, quiero información" id="contacto">Contactar</a>
     </div>
     <div class="map-placeholder">📍 Mapa de Google aquí</div>
   </div>
 </section>
 
-<a class="wa-float" href="https://wa.me/521234567890" target="_blank">
+<a class="wa-float wa-link" data-wa-msg="Hola" href="https://wa.me/521234567890" target="_blank">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2a10 10 0 00-8.493 15.262L2 22l4.875-1.476A10 10 0 1012 2z"/></svg>
 </a>
 
 <footer>
-  <p>© 2026 Nombre de la Tienda · Todos los derechos reservados</p>
+  <p>© 2026 <span data-f="business_name">Nombre de la Tienda</span> · Todos los derechos reservados</p>
   <p style="margin-top:8px">Sitio web por <a href="https://aaron1145563.github.io/trazo-web-landing/" target="_blank">Trazo Web Studio</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const SUPABASE_URL='https://rqjsvehqdbgfzjsoqeto.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxanN2ZWhxZGJnZnpqc29xZXRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxNzkzMDMsImV4cCI6MjA5Nzc1NTMwM30.C4S3QuCCo3-X2SSscBBbkL2Y0b9NjlyWE2ErbhZdrRg';
+
+function waLink(el,phone){
+  const msg=el.getAttribute('data-wa-msg')||'Hola';
+  el.href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+}
+
+function applyContent(content){
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    const key=el.getAttribute('data-f');
+    if(content[key]!==undefined) el.textContent=content[key];
+  });
+  document.querySelectorAll('[data-f-html]').forEach(el=>{
+    const key=el.getAttribute('data-f-html');
+    if(content[key]!==undefined) el.innerHTML=content[key];
+  });
+  const wa=content.whatsapp;
+  if(wa){
+    document.querySelectorAll('.wa-link').forEach(el=>waLink(el,wa));
+  }
+  if(Array.isArray(content.items) && content.items.length){
+    const grid=document.getElementById('servicesGrid');
+    grid.innerHTML=content.items.map(it=>{
+      const msg='Hola, me interesa '+it.name;
+      const waHref=wa?('https://wa.me/'+wa+'?text='+encodeURIComponent(msg)):'#';
+      return `<div class="prod-card reveal visible"><div class="prod-img">${it.icon||'📦'}</div><div class="prod-body"><h3>${it.name}</h3><p>${it.desc||''}</p>${it.price?`<div class="prod-price">${it.price}</div>`:''}</div><a href="${waHref}" class="prod-btn">Pedir por WhatsApp</a></div>`;
+    }).join('');
+  }
+}
+
+(function loadClientContent(){
+  const params=new URLSearchParams(window.location.search);
+  const clientId=params.get('c');
+  if(!clientId) return;
+  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.from('site_content').select('content').eq('client_id',clientId).maybeSingle()
+    .then(({data,error})=>{
+      if(error||!data||!data.content) return;
+      applyContent(data.content);
+    });
+})();
 </script>
 </body>
 </html>
